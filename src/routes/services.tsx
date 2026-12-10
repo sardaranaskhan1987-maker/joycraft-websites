@@ -17,6 +17,8 @@ export const Route = createFileRoute("/services")({
         content:
           "Governance-led advisory across tax, financial oversight, structuring, and capital risk.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: SITE_URL + "/services" }],
   }),

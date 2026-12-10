@@ -4,11 +4,12 @@ import nmfLogo from "@/assets/client-nmf.png.asset.json";
 import khsLogo from "@/assets/client-khs.png.asset.json";
 
 const SITE_URL = "https://biznessdoctor.com";
+const ASSET_ORIGIN = "https://joycraft-websites.lovable.app";
 
 const clients = [
-  { name: "Skynet Global Logistics", logo: skynetLogo.url },
-  { name: "NMF Services", logo: nmfLogo.url },
-  { name: "KHS Pakistan / Conservio", logo: khsLogo.url },
+  { name: "Skynet Global Logistics", logo: `${ASSET_ORIGIN}${skynetLogo.url}` },
+  { name: "NMF Services", logo: `${ASSET_ORIGIN}${nmfLogo.url}` },
+  { name: "KHS Pakistan / Conservio", logo: `${ASSET_ORIGIN}${khsLogo.url}` },
 ];
 
 export const Route = createFileRoute("/")({
@@ -26,6 +27,7 @@ export const Route = createFileRoute("/")({
         content:
           "Governance-led advisory on tax exposure, financial oversight, and capital risk for UAE and international businesses.",
       },
+      { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },
       { name: "twitter:title", content: "Bizness Doctor — Independent Financial Governance Advisory" },
       {
@@ -33,6 +35,7 @@ export const Route = createFileRoute("/")({
         content:
           "Governance-led advisory on tax exposure, financial oversight, and capital risk for UAE and international businesses.",
       },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: SITE_URL + "/" }],
     scripts: [

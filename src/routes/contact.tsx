@@ -16,6 +16,8 @@ export const Route = createFileRoute("/contact")({
         property: "og:description",
         content: "Direct enquiries via email, phone, WhatsApp, or our short contact form.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: SITE_URL + "/contact" }],
   }),

@@ -17,6 +17,8 @@ export const Route = createFileRoute("/training")({
         content:
           "Practical executive programmes strengthening finance capability, governance, and workplace readiness.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: SITE_URL + "/training" }],
   }),

@@ -52,6 +52,8 @@ export const Route = createFileRoute("/blog/")({
         property: "og:description",
         content: "Long-form articles on tax, governance, and financial structure.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: SITE_URL + "/blog" }],
   }),
