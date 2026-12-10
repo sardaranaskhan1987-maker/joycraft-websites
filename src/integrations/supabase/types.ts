@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -28,6 +28,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           content?: string
@@ -67,6 +68,7 @@ export type Database = {
           phone: string | null
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -97,6 +99,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -120,6 +123,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -146,6 +150,7 @@ export type Database = {
           submission_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
@@ -185,18 +190,19 @@ export type Database = {
           event: string
           id: string
           next_attempt_at: string
-          payload: Json
+          payload: NonNullable<Json>
           processed_at: string | null
           processing_error: string | null
           received_at: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           delivery_id: string
           event: string
           id?: string
           next_attempt_at?: string
-          payload: Json
+          payload: NonNullable<Json>
           processed_at?: string | null
           processing_error?: string | null
           received_at?: string
@@ -207,7 +213,7 @@ export type Database = {
           event?: string
           id?: string
           next_attempt_at?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           processed_at?: string | null
           processing_error?: string | null
           received_at?: string
