@@ -31,7 +31,7 @@ export const submitContact = createServerFn({ method: "POST" })
     const phone = data.phone?.trim() || null;
     const subject = data.subject?.trim() || null;
 
-    const { data: inserted, error } = await contactClient
+    const { error } = await contactClient
       .from("contact_submissions")
       .insert({
         name: data.name.trim(),
@@ -39,9 +39,7 @@ export const submitContact = createServerFn({ method: "POST" })
         phone,
         subject,
         message: data.message.trim(),
-      })
-      .select("id")
-      .maybeSingle();
+      });
 
     if (error) {
       console.error("contact insert failed", error);
@@ -60,7 +58,7 @@ export const submitContact = createServerFn({ method: "POST" })
 
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         await supabaseAdmin.from("whatsapp_notifications").insert({
-          submission_id: inserted?.id ?? null,
+          submission_id: null,
           recipient: result.recipient,
           provider_message_id: result.ok ? result.messageId : null,
           state: result.ok ? "accepted" : "failed",
