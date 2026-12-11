@@ -119,7 +119,7 @@ export const Route = createFileRoute("/blog/$slug")({
   errorComponent: ({ error }) => (
     <div className="container-narrow py-20 text-center">
       <h1 className="text-2xl font-serif">Something went wrong</h1>
-      <p className="text-sm text-muted-foreground mt-2">{error.message}</p>
+      <p className="text-sm text-muted-foreground mt-2">{error instanceof Error ? error.message : String(error)}</p>
       <Link to="/blog" className="mt-6 inline-block text-accent underline">Back to Blog</Link>
     </div>
   ),

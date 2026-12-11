@@ -61,7 +61,7 @@ export const Route = createFileRoute("/blog/")({
   errorComponent: ({ error }) => (
     <div className="container-narrow py-20 text-center">
       <h1 className="text-2xl font-serif">Couldn't load articles</h1>
-      <p className="text-sm text-muted-foreground mt-2">{error.message}</p>
+      <p className="text-sm text-muted-foreground mt-2">{error instanceof Error ? error.message : String(error)}</p>
     </div>
   ),
   component: BlogIndex,
